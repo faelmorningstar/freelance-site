@@ -1,6 +1,9 @@
 /* ===== CORES: para mudar o site inteiro, igreja 3D inclusive, mexa só aqui ===== */
-/* Tanker, de Ruosi Huang, da Indian Type Foundry (fontshare.com). Só tem um peso, por isso vale para todos */
-@font-face{font-family:"Tanker";src:url(../fontes/Tanker-Regular.woff2) format("woff2");font-weight:100 900;font-display:swap}
+/* Tanker, de Ruosi Huang, da Indian Type Foundry (fontshare.com). Só tem um peso, por isso vale para todos.
+   "Tanker Local" é o arquivo da pasta fontes/. Se ele não estiver lá (caso do GitHub, por causa da licença),
+   entra a "Tanker" que o index.html pede ao Fontshare */
+@font-face{font-family:"Tanker Local";src:url(../fontes/Tanker-Regular.woff2) format("woff2");font-weight:100 900;font-display:swap}
+html{font-synthesis:none} /* a Tanker do Fontshare só vem em um peso: sem isto o navegador engrossaria a letra */
 :root{
   /* Paleta do Rafael: creme e azul são as principais; o gerânio aparece pouco, para chamar o clique */
   --fundo:#253fa4;     /* azul ultramar */
@@ -12,7 +15,7 @@
   --claro:#aab8ec;     /* azul clareado, em um dos cards */
   --tinta:#0b1030;     /* azul quase preto: texto em cima do gerânio, para ler bem */
   /* Letras: títulos grandes em Tanker; subtítulos pequenos em Inter Tight; texto corrido em Space Grotesk */
-  --titulo:"Tanker","Arial Narrow",Impact,sans-serif;
+  --titulo:"Tanker Local","Tanker","Arial Narrow",Impact,sans-serif;
   --subtitulo:"Inter Tight",Helvetica,Arial,sans-serif;
   --h1:clamp(2.7rem,4.3vw,4.2rem);
   --nome:33vw;         /* tamanho do "Passos" gigante */
