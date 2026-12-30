@@ -386,3 +386,29 @@ details p{max-width:36em}.preco .falta,td .falta{white-space:nowrap}
 @media(min-width:761px) and (min-aspect-ratio:1/1){.sem3d .sobre{padding-top:90px;grid-template-columns:minmax(0,31%) minmax(0,30%) minmax(0,27%)}}
 @media(max-width:760px){.sem3d .topo{background:url(../img/matriz-celular.jpg) center/cover}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* ===== Nuvens das telas azuis =====
+   Uma camada atrás do texto e dos cards, só nos cantos e vãos livres. Cada tela diz onde ficam as suas
+   em --onde (posição) e --quanto (largura). Imagens feitas por ferramentas/fazer-nuvens.py */
+.parada,.escuro{position:relative;isolation:isolate}
+.parada::before,.escuro:not(#como-funciona)::before,.etapas .tela::before{content:"";z-index:-1;pointer-events:none;background:url(../img/nuvens/2.webp),url(../img/nuvens/1.webp),url(../img/nuvens/3.webp);
+  background-repeat:no-repeat;background-position:var(--onde);background-size:var(--quanto);animation:flutuar 16s ease-in-out infinite alternate}
+.parada::before,#modelos-3d::before{position:absolute;inset:0 -3vw} /* passa 3vw de cada lado: a imagem balança sem mostrar o corte */
+.etapas:not(.presa) .tela{position:relative}.etapas .tela::before{position:absolute;inset:0 calc(50% - 53vw)}
+/* telas compridas, em que os cards passam: a camada acompanha a rolagem e não ocupa altura */
+#projetos,#como-funciona,#duvidas{overflow:clip}
+#projetos::before,#duvidas::before{display:block;position:sticky;top:0;width:106vw;height:100vh;height:100svh;margin:0 0 -100vh calc(-3vw - clamp(20px,5vw,76px));margin-bottom:-100svh}
+@keyframes flutuar{from{transform:translateX(-1vw)}to{transform:translateX(1.6vw)}}
+.parada{--onde:-5vw 101%,calc(100% + 6vw) 101%,46% -60vh;--quanto:27vw,17vw,1px}
+.parada:nth-of-type(odd){--onde:calc(100% + 9vw) 102%,-4vw 101%,3vw 6%;--quanto:24vw,22vw,11vw}
+.topo.topo{--onde:47% calc(100% + 3vw),-60vw 0,-60vw 0;--quanto:34vw,1px,1px}
+#modelos-3d{--onde:-5vw 100%,46% 3%,calc(100% + 6vw) 98%;--quanto:27vw,14vw,15vw}
+#projetos{--onde:-6vw 100%,66% 7%,calc(100% + 5vw) 90%;--quanto:27vw,16vw,16vw}
+#como-funciona{--onde:calc(100% + 9vw) 101%,43% 4%,-7vw 38%;--quanto:27vw,14vw,12vw}
+#duvidas{--onde:calc(100% + 6vw) 101%,56% 6%,-5vw 86%;--quanto:27vw,17vw,15vw}
+@media(max-width:760px){
+  .parada,.parada:nth-of-type(odd),.topo.topo{--onde:-14vw 16%,calc(100% + 12vw) 34%,-90vw 0;--quanto:44vw,32vw,1px}
+  .topo.topo{--quanto:1px,34vw,1px}
+  #modelos-3d{--onde:-16vw 100%,calc(100% + 14vw) 99%,-90vw 0;--quanto:46vw,36vw,1px}
+  #projetos,#duvidas,#como-funciona{--onde:-18vw 101%,calc(100% + 16vw) 100%,-90vw 0;--quanto:52vw,42vw,1px}}
+@media(prefers-reduced-motion:reduce){.parada::before,.escuro::before,.etapas .tela::before{animation:none}}
