@@ -12,7 +12,7 @@ O 3D não funciona abrindo o arquivo com dois cliques, porque o navegador bloque
 python3 -m http.server 8000
 ```
 
-Depois abra <http://localhost:8000>. A letra dos títulos precisa ser baixada à parte: veja [fontes/LEIA-ME.md](fontes/LEIA-ME.md).
+Depois abra <http://localhost:8000>. A letra dos títulos vem do Fontshare: veja [fontes/LEIA-ME.md](fontes/LEIA-ME.md).
 
 ## O que tem em cada pasta
 
