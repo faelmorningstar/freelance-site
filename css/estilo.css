@@ -77,8 +77,8 @@ a:focus-visible{outline:3px solid var(--destaque);outline-offset:4px}
 .parada,.sobre{min-height:100vh;min-height:100svh;display:grid;grid-template-columns:minmax(0,31%) minmax(0,27%);justify-content:space-between;align-items:center;padding:110px clamp(20px,5vw,76px) 60px}
 .topo{align-items:end;padding-bottom:9vh}
 /* Frase do topo em um post-it colado na cena: faixa da cola no alto, canto de baixo levantado */
-.topo .postit{position:relative;width:min(100%,max(262px,19.5vw),40vh);margin:0 0 32px;padding:34px 22px 28px;box-shadow:0 1px 2px rgb(11 16 48/.3),10px 20px 22px -12px rgb(11 16 48/.7);text-wrap:balance;background:linear-gradient(rgb(11 16 48/.1),transparent 20px),linear-gradient(150deg,var(--texto) 62%,color-mix(in srgb,var(--texto) 86%,var(--fundo)));
-  color:var(--fundo);font-family:var(--titulo);font-size:min(max(1.65rem,1.95vw),4.1vh);line-height:1.08;letter-spacing:.01em;word-spacing:.04em;border-bottom-right-radius:60px 14px;transform:rotate(-3deg);transform-origin:50% 0}
+.topo .postit{position:relative;width:min(90%,max(236px,17.55vw),36vh);margin:0 0 30px;padding:30px 20px 25px;box-shadow:0 1px 2px rgb(11 16 48/.3),10px 20px 22px -12px rgb(11 16 48/.7);text-wrap:balance;background:linear-gradient(rgb(11 16 48/.1),transparent 20px),linear-gradient(150deg,var(--texto) 62%,color-mix(in srgb,var(--texto) 86%,var(--fundo)));
+  color:var(--fundo);font-family:var(--titulo);font-size:min(max(1.485rem,1.755vw),3.69vh);line-height:1.08;letter-spacing:.01em;word-spacing:.04em;border-bottom-right-radius:60px 14px;transform:rotate(-3deg);transform-origin:50% 0}
 .com-transicao .postit{opacity:calc(1 - var(--sai,0))}
 /* Seções da igreja em letra de cartaz: título em gerânio, frase em creme um degrau abaixo.
    O limite pela altura (vh) garante que tudo cabe em tela baixa */
@@ -131,7 +131,7 @@ a:focus-visible{outline:3px solid var(--destaque);outline-offset:4px}
   .parada,.sobre{display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;gap:14px;padding:0 20px 34px}
   .veu{background:linear-gradient(var(--m),transparent 14%,transparent calc(42% - 6%*var(--d)),var(--f) calc(62% - 8%*var(--d)),var(--fundo) 80%)}
   .letreiro{padding-top:15vh}
-  .topo .postit{width:min(100%,330px);margin:4px 0 20px;padding:22px 20px 18px;font-size:min(1.4rem,3.1vh)}
+  .topo .postit{width:min(90%,297px);margin:4px 0 20px;padding:20px 18px 16px;font-size:min(1.26rem,2.79vh)}
   .parada:not(.topo) h2{font-size:min(13vw,7.4vh)}
   .parada:not(.topo) .lado p{font-size:min(9vw,5.1vh)}
   .sobre{min-height:115svh;padding-top:96px} /* 96px: passa por baixo do ícone do WhatsApp */
