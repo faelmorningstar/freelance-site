@@ -87,8 +87,7 @@ function iniciar() {
   const naPorta = { pos: [0, .55, .2], alvo: [0, .55, 0] }; // tão perto que a luz da porta enche a tela
 
   const botaoZap = document.querySelector('.zap');
-  const desenharIcone = criarIcone(botaoZap.querySelector('canvas'), { moeda: cor('--botao'), fundo: cor('--fundo'), desenho: cor('--texto') });
-  const contato = document.querySelector('#contato');
+  const desenharIcone = criarIcone(botaoZap.querySelector('canvas'), { moeda: cor('--botao'), desenho: cor('--texto') });
   const SINO = 3; // parada do sino: ali o ícone cresce e balança
 
   const camera = new THREE.PerspectiveCamera(30, 1, .03, 80);
@@ -141,7 +140,7 @@ function iniciar() {
     raiz.style.setProperty('--letreiro', Math.max(0, 1 - atual * 1.6)); // o nome gigante some na descida
     const sino = suave(Math.max(0, 1 - Math.abs(atual - SINO) * 1.6));
     botaoZap.style.setProperty('--cresce', 1 + sino * 1.1);
-    desenharIcone(t, mouse, calmo.matches ? 0 : sino, contato.getBoundingClientRect().top < 54);
+    desenharIcone(t, mouse, calmo.matches ? 0 : sino);
 
     if (!dentro) {
       const lista = [...andares[emPe ? 'alto' : 'largo'], naPorta];

@@ -150,9 +150,7 @@ nav a{text-decoration:none;padding:10px 0}nav a:hover{text-decoration:underline}
 .secundario{display:block;width:fit-content;padding:14px 0 0}
 .bloco{background:var(--texto);color:var(--fundo);padding:clamp(64px,9vw,120px) clamp(20px,5vw,76px)}
 .escuro{background:var(--fundo);color:var(--texto)}
-.geranio{background:var(--botao);color:var(--tinta)}
-.geranio .botao{background:var(--fundo);color:var(--texto)}.geranio .botao:hover{background:var(--tinta)}
-.escuro a:focus-visible{outline-color:var(--texto)}.geranio a:focus-visible{outline-color:var(--tinta)}
+.escuro a:focus-visible{outline-color:var(--texto)}
 .bloco>*{max-width:1180px;margin-inline:auto}
 .bloco>.botao{display:flex;width:fit-content;margin-left:max(0px,calc((100% - 1180px)/2))}
 .bloco h2{margin-bottom:.6em}
@@ -180,7 +178,23 @@ thead th{font-weight:700}tbody th{font-weight:400}
 details{border-bottom:1px solid color-mix(in srgb,currentColor 30%,transparent)}
 summary{cursor:pointer;font-size:1.35rem;padding:18px 0}
 details p{max-width:36em}.preco .falta,td .falta{white-space:nowrap}
-.bloco>.rodape{margin-top:4em}
+/* Fechamento: tudo no creme, convite à esquerda e recado à direita */
+#contato{color:var(--fundo)}
+#contato a:focus-visible,.recado :focus-visible{outline:3px solid var(--botao);outline-offset:3px}
+.conversa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,90px);align-items:start}
+.conversa h2{font-size:min(9vw,8.2rem);line-height:.94;margin-bottom:.28em}
+.conversa>div>p{font-size:1.15rem}
+#contato .conversa>div>.botao{background:var(--fundo);color:var(--texto)}#contato .conversa>div>.botao:hover{background:var(--tinta)}
+.recado{display:grid;gap:8px;padding-top:10px}
+.recado label{font-family:var(--subtitulo);font-weight:700}.recado label span{font-weight:400}
+.recado input,.recado textarea{width:100%;margin-bottom:14px;padding:14px 16px;border:2px solid var(--fundo);border-radius:6px;background:#fff;color:var(--tinta);font:inherit;line-height:1.4}
+.recado textarea{resize:vertical;min-height:130px}
+.recado .botao{border:0;font:inherit;font-weight:700;justify-content:center;cursor:pointer}
+.recado .fonte{margin-top:8px;max-width:none}
+#contato .rodape{margin-top:clamp(48px,7vw,90px);padding-top:26px;border-top:2px solid var(--fundo);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 40px}
+#contato .rodape p{margin:0;max-width:38em}
+@media(max-width:760px){.conversa{grid-template-columns:minmax(0,1fr)}.conversa h2{font-size:18vw}#contato .conversa h2{padding-right:0}
+  .zap{transition:opacity .2s,visibility .2s}.zap.some-no-celular{opacity:0;visibility:hidden}}
 /* Marca o que ainda falta o Rafael confirmar. Sumir com isto só quando não houver mais nenhum */
 .falta{background:#ffe27a;color:#14181d;padding:0 .2em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 @media(max-width:900px){.tres,.duas{grid-template-columns:minmax(0,1fr)}.passos{grid-template-columns:minmax(0,1fr)}nav{display:none}}

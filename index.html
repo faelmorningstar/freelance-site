@@ -325,12 +325,30 @@
     </div>
   </section>
 
-  <section class="bloco geranio" id="contato">
-    <h2>Vamos conversar?</h2>
-    <p class="intro">Me conte o nome do seu negócio e o que você precisa. Respondo <mark class="falta">dias e horários</mark>.</p>
-    <a class="botao" href="https://wa.me/5535998786254?text=Oi%2C%20Rafael%21%20Vi%20seu%20site%20e%20quero%20saber%20mais%20sobre%20um%20site%20para%20o%20meu%20neg%C3%B3cio.%20O%20nome%20%C3%A9%3A">Conversar no WhatsApp</a>
-    <p class="rodape">Rafael, desenvolvedor web em Passos, MG. WhatsApp (35) 99878-6254. Atendo restaurantes e também clínicas, lojas e prestadores de serviço.</p>
-    <p class="fonte">Letra dos títulos: <a href="https://www.fontshare.com/fonts/tanker">Tanker</a>, da Indian Type Foundry.</p>
+  <section class="bloco" id="contato">
+    <div class="conversa">
+      <div>
+        <h2>Vamos conversar?</h2>
+        <p>Me conte o nome do seu negócio e o que você precisa. Respondo <mark class="falta">dias e horários</mark>.</p>
+        <a class="botao" href="https://wa.me/5535998786254?text=Oi%2C%20Rafael%21%20Vi%20seu%20site%20e%20quero%20saber%20mais%20sobre%20um%20site%20para%20o%20meu%20neg%C3%B3cio.%20O%20nome%20%C3%A9%3A">Conversar no WhatsApp</a>
+      </div>
+      <!-- O js/contato.js junta os três campos em uma mensagem de WhatsApp. Sem ele, o próprio
+           navegador abre o WhatsApp só com o texto da mensagem: por isso só esse campo tem "name" -->
+      <form class="recado" action="https://wa.me/5535998786254" method="get" target="_blank">
+        <label for="nome">Seu nome</label>
+        <input id="nome" type="text" autocomplete="name" maxlength="80" required>
+        <label for="email">Seu email <span>(opcional)</span></label>
+        <input id="email" type="email" autocomplete="email" maxlength="120">
+        <label for="mensagem">Sua mensagem</label>
+        <textarea id="mensagem" name="text" rows="4" maxlength="1200" required></textarea>
+        <button class="botao" type="submit">Enviar mensagem</button>
+        <p class="fonte">Abre o seu WhatsApp com tudo escrito: é só tocar em enviar. Este site não guarda seus dados.</p>
+      </form>
+    </div>
+    <div class="rodape">
+      <p>Rafael, desenvolvedor web em Passos, MG. WhatsApp (35) 99878-6254. Atendo restaurantes e também clínicas, lojas e prestadores de serviço.</p>
+      <p class="fonte">Letra dos títulos: <a href="https://www.fontshare.com/fonts/tanker">Tanker</a>, da Indian Type Foundry.</p>
+    </div>
   </section>
 </main>
 <!-- Se o arquivo do 3D não carregar, entra a imagem pronta da igreja -->
@@ -338,6 +356,7 @@
 <!-- Transição das palavras e gráficos: separado do 3D, funciona mesmo sem ele -->
 <script type="module" src="js/transicoes.js"></script>
 <script type="module" src="js/cards.js"></script>
+<script type="module" src="js/contato.js"></script>
 <script type="module" src="js/carrossel.js"></script>
 <script type="module" src="js/vitrine3d.js"></script>
 </body>

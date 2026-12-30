@@ -49,3 +49,4 @@ O histórico de commits começa em 30/12/2026. As versões anteriores não foram
 - Retirada da sombra escura atrás das frases da igreja.
 - Frase do topo em um post-it.
 - Formas de pagamento e contrato definidos nas dúvidas.
+- Fechamento em creme, com formulário que abre o WhatsApp já com a mensagem escrita.
