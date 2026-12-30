@@ -1,7 +1,7 @@
 // Ícone do WhatsApp em 3D, no botão do canto. Tem tela própria e pequena para ficar sempre nítido e clicável.
 import * as THREE from 'three';
 
-export function criarIcone(tela, cores) { // cores: { moeda, fundo, desenho }, lidas do css/estilo.css
+export function criarIcone(tela, cores) { // cores: { moeda, desenho }, lidas do css/estilo.css
   const pintor = new THREE.WebGLRenderer({ canvas: tela, antialias: true, alpha: true });
   pintor.setPixelRatio(Math.min(devicePixelRatio, 2));
   pintor.setSize(200, 200, false);
@@ -11,7 +11,6 @@ export function criarIcone(tela, cores) { // cores: { moeda, fundo, desenho }, l
   cena.add(sol, new THREE.HemisphereLight('#ffffff', '#8a7a80', 1.9));
 
   const tinta = new THREE.MeshStandardMaterial({ color: cores.moeda, roughness: .38 });
-  const naturais = new THREE.Color(cores.moeda), trocada = new THREE.Color(cores.fundo);
   const branco = new THREE.MeshStandardMaterial({ color: cores.desenho, roughness: .45 });
   const relevo = (forma, fundo, chanfro) => new THREE.ExtrudeGeometry(forma, { depth: fundo, bevelEnabled: true, bevelSize: chanfro, bevelThickness: chanfro, bevelSegments: 5, curveSegments: 40 });
   const icone = new THREE.Group();
@@ -38,9 +37,7 @@ export function criarIcone(tela, cores) { // cores: { moeda, fundo, desenho }, l
   cena.add(icone);
 
   // sino: 0 a 1, o quanto ele balança como sino; mouse: posição do cursor de -1 a 1
-  // noVermelho: em cima da seção gerânio a moeda fica azul, senão ela sumiria no fundo
-  return (t, mouse, sino, noVermelho) => {
-    tinta.color.lerp(noVermelho ? trocada : naturais, .15);
+  return (t, mouse, sino) => {
     icone.rotation.set(mouse.y * .35, -.35 + mouse.x * .55 + Math.sin(t * .9) * .18, Math.sin(t * 5) * .22 * sino);
     pintor.render(cena, camera);
   };
