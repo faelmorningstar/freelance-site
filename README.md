@@ -48,3 +48,4 @@ O histórico de commits começa em 30/12/2026. As versões anteriores não foram
 - Seção 3D só com a logo em vidro; o jogo SEDE saiu do portfólio.
 - Retirada da sombra escura atrás das frases da igreja.
 - Frase do topo em um post-it.
+- Formas de pagamento e contrato definidos nas dúvidas.
