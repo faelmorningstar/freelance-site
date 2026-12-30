@@ -1,0 +1,301 @@
+/* ===== CORES: para mudar o site inteiro, igreja 3D inclusive, mexa só aqui ===== */
+/* Tanker, de Ruosi Huang, da Indian Type Foundry (fontshare.com). Só tem um peso, por isso vale para todos */
+@font-face{font-family:"Tanker";src:url(../fontes/Tanker-Regular.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  /* Paleta do Rafael: creme e azul são as principais; o gerânio aparece pouco, para chamar o clique */
+  --fundo:#253fa4;     /* azul ultramar */
+  --texto:#f0ebda;     /* creme de jornal */
+  --botao:#e94643;     /* gerânio: botões, dados e o fechamento */
+  --destaque:#f0ebda;  /* luz da porta e fundo da seção pessoal: o mesmo creme */
+  /* Tons de apoio, tirados do azul */
+  --igreja:#93a3dc;    /* azul clareado, só na igreja */
+  --claro:#aab8ec;     /* azul clareado, em um dos cards */
+  --tinta:#0b1030;     /* azul quase preto: texto em cima do gerânio, para ler bem */
+  /* Letras: títulos grandes em Tanker; subtítulos pequenos em Inter Tight; texto corrido em Space Grotesk */
+  --titulo:"Tanker","Arial Narrow",Impact,sans-serif;
+  --subtitulo:"Inter Tight",Helvetica,Arial,sans-serif;
+  --h1:clamp(2.7rem,4.3vw,4.2rem);
+  --nome:33vw;         /* tamanho do "Passos" gigante */
+  --letreiro:1;        /* 1 = nome gigante à mostra; o js leva a 0 na descida */
+  color-scheme:dark;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--fundo);color:var(--texto);font:18px/1.55 "Space Grotesk",Helvetica,Arial,sans-serif;overflow-x:clip}
+.dentro body{background:var(--destaque);color:var(--fundo)}
+#cena{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+/* Véu: apaga as laterais, onde o texto mora, e deixa o centro à mostra */
+.veu{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:var(--veu,1);
+  /* mesma cor do fundo: a igreja some aos poucos atrás do texto, sem sombra escura (pedido do Rafael) */
+  --d:calc(1 - var(--letreiro)); /* 0 na abertura, 1 na descida: o véu alarga, porque o texto cresce */
+  --f:color-mix(in srgb,var(--fundo) 94%,transparent);--m:color-mix(in srgb,var(--fundo) 80%,transparent);
+  background:linear-gradient(90deg,var(--f) calc(14% + 17%*var(--d)),var(--m) calc(28% + 8%*var(--d)),transparent calc(42% + 3%*var(--d)),transparent calc(58% - 5%*var(--d)),var(--m) calc(72% - 11%*var(--d)),var(--f))}
+/* Na abertura o véu começa abaixo do "Passos", senão ele apagaria o P e o S; volta inteiro quando o nome some */
+@media(min-width:761px) and (min-aspect-ratio:1/1){
+  .parada:not(.topo) h2{max-width:4.9em} /* quebra antes de chegar na torre clara, onde o gerânio se perde */
+  :root{--nome:max(12vw,min(34vw,(82vh - 5.3*var(--h1))*1.22))} /* o nome ocupa só a altura que sobra acima das 5 linhas do título */
+  .veu{--v:rgb(0 0 0/calc(1 - var(--letreiro)));
+  -webkit-mask-image:linear-gradient(var(--v) calc(9vh + var(--nome)*.8),#000 calc(9vh + var(--nome)*.9));mask-image:linear-gradient(var(--v) calc(9vh + var(--nome)*.8),#000 calc(9vh + var(--nome)*.9))}}
+.dentro .veu,.sem3d .veu{display:none}
+header,main{position:relative;z-index:1}
+h1,h2{font-family:var(--titulo)}h3{font-family:var(--subtitulo)}
+h1,h2{font-weight:700;line-height:1.02;margin:0;text-wrap:balance;letter-spacing:.008em;word-spacing:.04em}
+h1 b{display:block;font-weight:inherit}
+/* a Tanker é estreita: cresce um pouco para ocupar o mesmo espaço */
+h1{font-size:var(--h1)}
+h2{font-size:clamp(2.6rem,4.7vw,4.7rem)}
+h3{font-size:1rem;font-weight:700;margin:0 0 .2em}
+p{margin:0 0 1.4em;max-width:30em}
+
+/* Letras gigantes atrás da igreja, como na referência */
+.letreiro{position:fixed;inset:0;z-index:0;display:flex;justify-content:center;align-items:flex-start;padding-top:9vh;
+  font:700 var(--nome)/.86 var(--titulo);letter-spacing:0;color:var(--botao);opacity:var(--letreiro);pointer-events:none;user-select:none}
+
+header{position:absolute;inset:0 0 auto;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:22px clamp(20px,5vw,76px)}
+.marca{font:700 1.9rem var(--titulo);letter-spacing:.01em;line-height:1;color:inherit;text-decoration:none;padding:10px 0}
+.botao{display:inline-flex;align-items:center;min-height:56px;padding:0 28px;background:var(--botao);color:var(--tinta);font-weight:700;text-decoration:none;border-radius:6px;white-space:nowrap}
+.botao:hover{background:color-mix(in srgb,var(--botao) 80%,#fff)}
+/* Ícone 3D: cresce a partir do canto quando a página chega no sino */
+.zap{position:fixed;right:clamp(12px,4.6vw,70px);top:14px;display:block;width:80px;height:80px;border-radius:50%;transform:scale(var(--cresce,1));transform-origin:100% 0}
+.zap canvas{display:block;width:100%;height:100%}
+.foto-reserva{display:none;width:100%;height:auto;border-radius:6px}
+.sem3d .foto-reserva{display:block}
+.sem3d .zap{width:auto;height:auto;margin:0;border-radius:0}
+.sem3d .zap canvas{display:none}
+.sem3d .zap::after{content:"WhatsApp";display:inline-block;padding:10px 20px;background:var(--tinta);color:var(--texto);font-weight:700;border-radius:6px}
+.sem3d .zap{text-decoration:none}
+a:focus-visible{outline:3px solid var(--destaque);outline-offset:4px}
+.dentro a:focus-visible{outline-color:var(--fundo)}
+.pular{position:fixed;left:16px;top:-80px;z-index:9;background:var(--texto);color:var(--fundo);padding:12px 18px}
+.pular:focus{top:12px}
+
+/* Título à esquerda, explicação à direita: o meio fica livre para a igreja */
+.parada,.sobre{min-height:100vh;min-height:100svh;display:grid;grid-template-columns:minmax(0,31%) minmax(0,27%);justify-content:space-between;align-items:center;padding:110px clamp(20px,5vw,76px) 60px}
+.topo{align-items:end;padding-bottom:9vh}
+/* Seções da igreja em letra de cartaz: título em gerânio, frase em creme um degrau abaixo.
+   O limite pela altura (vh) garante que tudo cabe em tela baixa */
+.parada:not(.topo){grid-template-columns:minmax(0,34%) minmax(0,36%)}
+.parada:not(.topo) h2{color:var(--botao);font-size:min(6.4vw,11.6vh)}
+.parada:not(.topo) .lado p{font-family:var(--titulo);font-size:min(4.7vw,8.4vh);line-height:1.04;letter-spacing:.008em;word-spacing:.04em;text-wrap:balance;max-width:none}
+.lado p:last-child{margin-bottom:0}
+.entrada{height:110vh}
+/* Título grande no alto, no centro; embaixo dele, texto, foto e ferramentas lado a lado */
+.sobre{grid-template-rows:auto 1fr;padding-top:5vh}
+.sobre h2{grid-column:1/-1;text-align:center;white-space:nowrap;font-size:min(10vw,17vh)}
+
+/* Logos nas cores originais; todos na mesma altura, com o nome embaixo */
+.logos{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:18px 8px;list-style:none;margin:.7em 0 1.7em;padding:0}
+.logos li{display:grid;justify-items:center;gap:7px;font-size:.8rem;line-height:1.2}
+.logos:last-child{margin-bottom:0}
+.logos img{width:100%;max-width:58px;height:46px;object-fit:contain}
+
+/* Apresentação em cards pendurados: o card gira em volta do alfinete, que fica no alto e no meio */
+.sobre .ferramentas h3{margin-bottom:.4em;text-wrap:balance}
+.fala{width:min(100%,60vh);display:grid;gap:20px}
+.ferramentas{display:grid;gap:26px}
+.alfinete{position:relative;padding:36px 20px 20px;border-radius:6px;background:#fff;color:var(--fundo);
+  box-shadow:0 1px 2px rgb(11 16 48/.25),0 16px 26px -12px rgb(11 16 48/.45);
+  transform-origin:50% 16px;transform:rotate(calc(var(--giro,0deg) + (1 - var(--entra,1))*var(--balanco,14deg)))}
+.alfinete:nth-child(even){--balanco:-14deg}
+.com-transicao .alfinete{opacity:calc(min(1,var(--entra,1)*2.5)*(1 - var(--sai,0)))}
+.alfinete::before{content:"";position:absolute;left:50%;top:8px;width:18px;height:18px;margin-left:-9px;border-radius:50%;
+  background:radial-gradient(circle at 34% 30%,#fff 0 9%,var(--pino,var(--botao)) 34%,color-mix(in srgb,var(--pino,var(--botao)) 62%,#000));
+  box-shadow:4px 7px 5px -1px rgb(11 16 48/.5)}
+.alfinete[data-cor=geranio]{background:var(--botao);color:var(--tinta);--pino:var(--fundo)}
+.alfinete[data-cor=azul]{background:var(--fundo);color:var(--texto)}
+.alfinete[data-cor=claro]{background:var(--claro);color:var(--tinta)}
+.fala .alfinete{width:80%}.fala .alfinete:nth-child(2){width:84%;margin-left:auto}.fala .alfinete:nth-child(3){width:72%;margin-left:4%}
+.sobre .cartaz{container-type:inline-size;font-family:var(--titulo);max-width:none;margin:0}
+.cartaz>span{display:block;white-space:nowrap;font-size:calc(100cqw/var(--em));line-height:.98}
+.sobre .convite{margin:0;font-weight:700;line-height:1.35}
+.ferramentas .alfinete{padding-inline:16px}
+.ferramentas .logos{grid-template-columns:repeat(auto-fill,minmax(60px,1fr));gap:14px 6px;margin-bottom:0}
+/* tela baixa: cards mais juntos, para caber tudo */
+@media(min-width:761px) and (max-height:700px){.fala,.ferramentas{gap:10px}.alfinete{padding:28px 16px 12px}.sobre .convite{font-size:.9em}.ferramentas .logos{gap:8px 6px}.sobre .logos img{height:36px}.sobre{padding-bottom:16px}}
+/* passou o cursor: o card balança e para sozinho */
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.alfinete:hover{animation:balancar 1.4s ease-out}}
+@keyframes balancar{20%{rotate:4deg}42%{rotate:-2.6deg}62%{rotate:1.5deg}82%{rotate:-.6deg}}
+
+/* Celular: a igreja fica em cima e o texto embaixo, sobre o fundo que escurece */
+@media(max-width:760px),(max-aspect-ratio:1/1){
+  body{font-size:17px}
+  header{padding:14px 20px}
+  .parada,.sobre{display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;gap:14px;padding:0 20px 34px}
+  .veu{background:linear-gradient(var(--m),transparent 14%,transparent calc(42% - 6%*var(--d)),var(--f) calc(62% - 8%*var(--d)),var(--fundo) 80%)}
+  .letreiro{padding-top:15vh}
+  .parada:not(.topo) h2{font-size:min(13vw,7.4vh)}
+  .parada:not(.topo) .lado p{font-size:min(9vw,5.1vh)}
+  .sobre{min-height:115svh;padding-top:96px} /* 96px: passa por baixo do ícone do WhatsApp */
+  .sobre{justify-content:flex-start}
+  .sobre h2{font-size:11.6vw;margin-bottom:calc(60svh - 125px)} /* reserva o espaço da foto 3D */
+  .sem3d .sobre h2{margin-bottom:.4em}
+  .sobre p{margin-bottom:1em}
+  .fala{width:100%;margin-bottom:12px}
+  .sobre .alfinete p{margin-bottom:0}
+}
+
+/* ===== Informações: base simples, a estética entra depois ===== */
+nav{display:flex;gap:28px;margin-right:110px}
+nav a,.secundario{color:inherit;text-underline-offset:.25em}
+nav a{text-decoration:none;padding:10px 0}nav a:hover{text-decoration:underline}
+.secundario{display:block;width:fit-content;padding:14px 0 0}
+.bloco{background:var(--texto);color:var(--fundo);padding:clamp(64px,9vw,120px) clamp(20px,5vw,76px)}
+.escuro{background:var(--fundo);color:var(--texto)}
+.geranio{background:var(--botao);color:var(--tinta)}
+.geranio .botao{background:var(--fundo);color:var(--texto)}.geranio .botao:hover{background:var(--tinta)}
+.escuro a:focus-visible{outline-color:var(--texto)}.geranio a:focus-visible{outline-color:var(--tinta)}
+.bloco>*{max-width:1180px;margin-inline:auto}
+.bloco>.botao{display:flex;width:fit-content;margin-left:max(0px,calc((100% - 1180px)/2))}
+.bloco h2{margin-bottom:.6em}
+.bloco h3{font-size:1.35rem;font-weight:700;letter-spacing:-.01em;line-height:1.2;margin:0 0 .5em}
+.bloco>.sub{font-size:1.9rem;letter-spacing:-.02em;margin:2em auto .5em}
+.bloco a:not(.botao){color:inherit;text-underline-offset:.2em}
+.bloco ul{margin:0 0 1.4em;padding-left:1.1em}.bloco li{margin-bottom:.4em}
+.bloco>.intro{margin-bottom:2em}
+.grade{display:grid;gap:32px}
+.duas{grid-template-columns:repeat(2,minmax(0,1fr))}.tres{grid-template-columns:repeat(3,minmax(0,1fr))}
+.soltas{margin-top:3.5em;gap:56px}
+.grade img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:top;margin-bottom:20px}
+.tres article{border:1.5px solid var(--fundo);padding:30px;display:flex;flex-direction:column}
+.tres ul{flex:1}.tres .botao{justify-content:center;white-space:normal;text-align:center;padding:10px 16px}
+.tres .destaque{background:var(--fundo);color:var(--texto)}
+.preco strong{display:block;font:700 3.1rem/1.15 var(--titulo);letter-spacing:.01em}
+.nota{margin-top:1.6em}
+.rola{overflow-x:auto}
+table{width:100%;border-collapse:collapse;text-align:left}
+th,td{padding:14px 18px 14px 0;border-bottom:1px solid color-mix(in srgb,currentColor 30%,transparent);vertical-align:top}
+thead th{font-weight:700}tbody th{font-weight:400}
+.passos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:26px;padding:0;list-style:none;counter-reset:p}
+.passos li{counter-increment:p}.passos li::before{content:counter(p);display:block;font:300 3.6rem/1.1 var(--titulo)}
+.numero{font-family:var(--titulo);font-weight:700;letter-spacing:.01em;margin:0 0 .15em;font-size:clamp(3.9rem,7vw,5.8rem);line-height:1;font-variant-numeric:lining-nums tabular-nums}.numero small{display:block;font-size:.4em;font-weight:300;letter-spacing:-.01em;line-height:1.2}
+details{border-bottom:1px solid color-mix(in srgb,currentColor 30%,transparent)}
+summary{cursor:pointer;font-size:1.35rem;padding:18px 0}
+details p{max-width:36em}.preco .falta,td .falta{white-space:nowrap}
+.bloco>.rodape{margin-top:4em}
+/* Marca o que ainda falta o Rafael confirmar. Sumir com isto só quando não houver mais nenhum */
+.falta{background:#ffe27a;color:#14181d;padding:0 .2em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+@media(max-width:900px){.tres,.duas{grid-template-columns:minmax(0,1fr)}.passos{grid-template-columns:minmax(0,1fr)}nav{display:none}}
+@media(max-width:760px){.bloco{padding-inline:20px}th,td{font-size:16px;padding-right:10px}}
+
+/* ===== Gráficos: 100 pontos enchendo de baixo para cima ===== */
+.grafico{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:32px;align-items:end}
+.pontos{display:grid;grid-template-columns:repeat(10,1fr);gap:5px}
+.pontos i{position:relative;aspect-ratio:1;border-radius:50%;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--fundo) 55%,transparent);overflow:hidden}
+.pontos .cheio::after{content:"";position:absolute;inset:0;background:var(--botao);transition:transform .35s ease-out calc(var(--o)*32ms)}
+.pontos .metade::after{top:45%}
+.esperando .cheio::after{transform:translateY(101%);transition:none}
+@media(max-width:1150px){.grafico{grid-template-columns:minmax(0,230px);align-content:start}}
+.fonte{font-size:.85em;margin:0}.bloco>.fonte{margin-inline:auto}
+.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* ===== Botões de escolha ===== */
+.opcoes{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+.opcoes label,.opcoes button,.malha{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;font:inherit;color:inherit;background:none;border:1.5px solid currentColor;border-radius:6px;cursor:pointer}
+.opcoes [aria-pressed=true],.malha[aria-pressed=true]{background:var(--destaque);color:var(--fundo);border-color:var(--destaque)}
+.opcoes label:has(:focus-visible),.opcoes button:focus-visible,.malha:focus-visible,.palco canvas:focus-visible{outline:3px solid var(--botao);outline-offset:3px}
+
+/* ===== Identidade: placas de cor que rolam de lado =====
+   Sem o js, ou com menos animação ligada, viram uma fila que se arrasta com o dedo */
+.carrossel{padding-inline:0;overflow-x:clip}
+.carrossel>.janela{max-width:none}
+.abertura{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px 48px;align-items:end;padding-inline:clamp(20px,5vw,76px) max(150px,11vw)}
+.bloco .abertura h2,.abertura p{margin:0}
+.bloco .trilho{display:flex;gap:20px;overflow-x:auto;list-style:none;margin:40px 0 0;padding:0 clamp(20px,5vw,76px) 16px;scroll-snap-type:x proximity}
+.placa{--lado:min(54vh,34vw,480px);flex:none;width:var(--lado);height:var(--lado);display:flex;flex-direction:column;align-items:flex-start;padding:calc(var(--lado)*.085);border-radius:14px;scroll-snap-align:center}
+.bloco .placa{margin:0}
+.placa b{font:400 calc(var(--lado)*.3)/.8 var(--titulo);margin-bottom:auto}
+.bloco .placa h3{font-family:var(--titulo);font-size:calc(var(--lado)*.115);letter-spacing:.01em;line-height:1.05;margin-bottom:.4em}
+.placa p{font-size:clamp(1rem,calc(var(--lado)*.044),1.25rem);line-height:1.45;margin:0}
+.placa small{margin-bottom:auto;font-size:.85rem}
+.placa[data-cor=geranio]{background:var(--botao);color:var(--tinta)}
+.placa[data-cor=azul]{background:var(--fundo);color:var(--texto)}
+.placa[data-cor=claro]{background:var(--claro);color:var(--tinta)}
+.placa[data-cor=tinta]{background:var(--tinta);color:var(--texto)}
+/* Os três exemplos mudam só cor e letra: é o que mostra uma identidade diferente da outra */
+.pesqueiro{background:#0f3b3a;color:#f3ead2;font-family:"Trebuchet MS",sans-serif}
+.cantina{background:#f0c9a8;color:#5d1712;font-family:Georgia,serif}
+.lanchonete{background:#ffd02e;color:#241208;font-family:Arial,Helvetica,sans-serif}
+.bloco .pesqueiro h3{font-family:"Alfa Slab One",Rockwell,serif;font-weight:400}
+.bloco .cantina h3{font-family:"Yeseva One",Didot,serif;font-weight:400;font-size:calc(var(--lado)*.14)}
+.bloco .lanchonete h3{font-family:Bungee,Impact,sans-serif;font-weight:400;font-size:calc(var(--lado)*.14)}
+/* Com o js: a seção fica presa na tela enquanto as placas passam */
+.rolando{height:calc(100vh + var(--extra,300vh));padding-block:0}
+.rolando .janela{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column}
+.rolando .abertura{padding-top:clamp(28px,7vh,64px)}
+.rolando .trilho{position:relative;flex:1;margin:0;padding:0;overflow:visible}
+.rolando .placa{position:absolute;left:0;top:50%;will-change:transform}
+@media(max-width:760px){
+  .abertura{grid-template-columns:minmax(0,1fr);gap:12px;padding-inline:20px}.bloco .abertura h2{padding-right:76px}
+  .placa{--lado:min(76vw,46vh)}
+}
+.lanchonete strong{font-family:Bungee,Impact,sans-serif;font-size:clamp(2.8rem,7.4vw,6.4rem);line-height:.9;transform:rotate(-3deg);transform-origin:0 100%}.lanchonete span{background:#241208;color:#ffd02e;transform:rotate(-3deg)}
+
+/* ===== Vitrine 3D ===== */
+.vitrine{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(24px,5vw,72px);align-items:center}
+.palco{position:relative;height:min(62vh,540px);margin-bottom:64px}
+.legendas{justify-content:center;text-align:center}.legendas p{margin-inline:auto}
+.palco canvas{display:block;width:100%;height:100%;touch-action:pan-y}
+.aviso{position:absolute;inset:45% 0 auto;margin:auto;text-align:center;pointer-events:none}
+.pe{display:flex;justify-content:center;align-items:center;gap:22px;flex-wrap:wrap}
+.legendas{min-height:4.6em}
+/* celular: a dica e o botão ficam em duas linhas, então a legenda desce */
+@media(max-width:480px){.palco{margin-bottom:112px}}
+.sem-vitrine .palco,.sem-vitrine .opcoes,.sem-vitrine .legendas{display:none}
+@media(max-width:900px){.vitrine{grid-template-columns:minmax(0,1fr)}.palco{height:min(52vh,420px)}.legendas{min-height:3.2em}}
+
+/* ===== Projetos: baralho de cards ===== */
+.card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);min-height:min(58vh,470px);border-radius:14px;overflow:hidden;color:var(--fundo);background:var(--texto)}
+.card[data-cor=geranio]{background:var(--botao);color:var(--tinta)}.card[data-cor=azul]{background:var(--claro);color:var(--tinta)}
+.card+.card{margin-top:24px}
+.midia{position:relative;min-height:210px}
+.midia>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ficha{display:flex;flex-direction:column;align-items:flex-start;padding:clamp(22px,3vw,40px)}
+.bloco .ficha h3{font-family:var(--titulo);letter-spacing:.01em;font-size:clamp(1.9rem,2.9vw,2.6rem);font-weight:700;line-height:1.1;margin:0}
+.sub-card{font-family:var(--subtitulo);font-weight:300;letter-spacing:-.015em;font-size:clamp(1.3rem,2vw,1.8rem);line-height:1.2;margin-bottom:.8em}
+.ficha p{max-width:none}
+.bloco .etiquetas{list-style:none;padding:24px 0 0;margin:auto 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.bloco .etiquetas li{margin:0;padding:3px 12px;border:1.5px solid currentColor;border-radius:9px;font-size:.85em}
+.baralho{padding-block:clamp(56px,8vw,100px)}
+#projetos,#duvidas{padding-block:0}
+.empilhado{height:calc(100vh + var(--extra,160vh));padding:0}
+.empilhado .mesa{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center}
+.empilhado .pilha{display:grid;clip-path:inset(0 -40px -90px)}
+.empilhado .pilha>*{grid-area:1/1;margin:0;transform-origin:50% 100%;will-change:transform}
+@media(max-width:760px){.card{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}.midia{min-height:0;aspect-ratio:16/9}.ficha{padding-bottom:42px}.ficha p{margin-bottom:.8em}.bloco .etiquetas{padding-top:14px}
+  .bloco h2,.bloco>.sub{padding-right:84px}}
+
+/* ===== Dúvidas: mesmos cards dos projetos, com a pergunta em destaque ===== */
+#duvidas .ficha h3{font-size:clamp(2.2rem,3.6vw,3.3rem);letter-spacing:.01em;margin-bottom:.6em;text-wrap:balance}
+#duvidas .midia img{object-position:50% 0}
+/* nas fotos o objeto está no meio; só o desenho do card 1 começa pelo alto */
+#duvidas .midia img[src$=".jpg"]{object-position:50% 50%}
+/* a sacola é alta: no celular, mostra as alças em vez de cortar em cima */
+#duvidas .midia img[src$="4.jpg"]{object-position:50% 12%}
+#duvidas .ficha p{max-width:26em}
+.sem-imagem{display:grid;place-items:center;padding:24px;text-align:center;background:color-mix(in srgb,var(--fundo) 18%,transparent)}
+.dica-dedo{display:none}
+@media(hover:none){.dica-dedo{display:inline}.dica-mouse{display:none}}
+
+/* ===== Transição das palavras =====
+   --entra e --sai vão de 0 a 1 com a rolagem (js/transicoes.js); --i é a posição da palavra */
+.com-transicao .palavra{
+  --chega:clamp(0,(var(--entra,1)*(var(--n) + 5) - var(--i))/5,1);
+  --fica:clamp(0,((1 - var(--sai,0))*(var(--n) + 5) - var(--i))/5,1);
+  opacity:calc(var(--chega)*var(--fica));transform:translateY(calc((1 - var(--chega))*.7em));
+  transition:opacity .3s linear,transform .4s ease-out}
+/* links, botões e gráficos só esmaecem, sem mudar de formato */
+.com-transicao .parada-no-lugar{transform:none}
+.com-transicao span.palavra,.com-transicao mark.palavra{display:inline-block}
+.com-transicao .palavra:focus-visible,.com-transicao :focus-visible .palavra{opacity:1}
+@media print{.com-transicao .palavra{opacity:1;transform:none}}
+
+/* Aparelho sem 3D: entra uma imagem pronta da igreja no lugar da animação */
+.sem3d #cena,.sem3d .letreiro{display:none}
+.sem3d .topo{background:url(../img/matriz.jpg) center/cover}
+.sem3d .entrada{display:none}
+.sem3d .parada:not(.topo){background:var(--fundo)}
+.sem3d nav{margin-right:170px}
+.sem3d .sobre{background:var(--destaque);color:var(--fundo)}
+@media(min-width:761px) and (min-aspect-ratio:1/1){.sem3d .sobre{padding-top:90px;grid-template-columns:minmax(0,31%) minmax(0,30%) minmax(0,27%)}}
+@media(max-width:760px){.sem3d .topo{background:url(../img/matriz-celular.jpg) center/cover}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

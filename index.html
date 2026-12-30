@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Rafael, sites em Passos (MG)</title>
+<meta name="claude:search" content="Site de divulgação de um desenvolvedor web de Passos, MG, para restaurantes e pequenos negócios. Abre com a igreja matriz em 3D como cenário e segue com identidade de marca em três exemplos, modelos 3D para girar, projetos em cards empilhados, pacotes e preços, etapas, gráficos de pontos, dúvidas e contato por WhatsApp. Creme, azul ultramar e vermelho gerânio, com letras sem serifa de estilo suíço.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Sites com cardápio, horário, endereço e WhatsApp para restaurantes e pequenos negócios de Passos (MG).">
+<!-- noindex: é uma prévia. Tirar esta linha só quando o site for ao ar -->
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;700&family=Space+Grotesk:wght@400;700&display=swap">
+<!-- Letras dos três exemplos de identidade: baixa só os caracteres usados -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&display=swap&text=Pesqueiroda%20Cv">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yeseva+One&display=swap&text=CantinaNoLi%20">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&display=swap&text=ChapaQuenteCHAPAQUENTE%20">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23253fa4'/%3E%3Cpath d='M9 30V14q0-6 7-11 7 5 7 11v16z' fill='%23f0ebda' stroke='%23f0ebda' stroke-width='2.5'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/estilo.css">
+<!-- Diz ao navegador onde está a biblioteca 3D quando o código pedir "three" -->
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<a class="pular" href="#sobre">Pular a animação</a>
+
+<!-- O 3D fica parado atrás da página, como um cenário de teatro; o texto passa na frente -->
+<!-- O nome da cidade, gigante, atrás da igreja -->
+<div class="letreiro" aria-hidden="true">Passos</div>
+<canvas id="cena" aria-hidden="true"></canvas>
+<!-- Véu: escurece só onde fica o texto, para a igreja virar papel de parede -->
+<div class="veu" aria-hidden="true"></div>
+
+<header>
+  <a class="marca" href="#topo">Rafael</a>
+  <nav aria-label="Seções"><a href="#identidade">Identidade</a><a href="#modelos-3d">3D</a><a href="#projetos">Projetos</a><a href="#precos">Preços</a><a href="#como-funciona">Como funciona</a><a href="#duvidas">Dúvidas</a></nav>
+  <a class="zap" href="https://wa.me/5535998786254?text=Oi%2C%20Rafael!%20Vi%20seu%20site%20e%20quero%20saber%20mais%20sobre%20um%20site%20para%20o%20meu%20neg%C3%B3cio.%20O%20nome%20%C3%A9%3A" aria-label="Conversar no WhatsApp"><canvas width="200" height="200" aria-hidden="true"></canvas></a>
+</header>
+
+<main>
+  <section class="parada topo" id="topo" data-parada>
+    <h1>Sites para restaurantes e pequenos negócios <b>de Passos</b></h1>
+    <div class="lado"><p>Cardápio, horário, endereço e botão de WhatsApp em um lugar só, num endereço que é seu.</p>
+      <a class="botao" href="https://wa.me/5535998786254?text=Oi%2C%20Rafael!%20Vi%20seu%20site%20e%20quero%20saber%20mais%20sobre%20um%20site%20para%20o%20meu%20neg%C3%B3cio.%20O%20nome%20%C3%A9%3A">Conversar no WhatsApp</a>
+      <a class="secundario" href="#precos">Ver pacotes e preços</a></div>
+  </section>
+
+  <!-- A igreja é só cenário: mostra a cidade onde o Rafael trabalha. Os textos falam do serviço, sem analogia -->
+  <section class="parada" data-parada>
+    <h2>Feito em Passos, com conversa de perto</h2>
+    <div class="lado"><p>Quem atende, faz e cuida do site depois de pronto sou eu. Você fala sempre com a mesma pessoa.</p></div>
+  </section>
+  <section class="parada" data-parada>
+    <h2>Horário sempre à vista</h2>
+    <div class="lado"><p>Quem está com fome quer saber se está aberto agora. O site responde antes de a pessoa precisar perguntar.</p></div>
+  </section>
+  <section class="parada" data-parada>
+    <h2>WhatsApp a um toque</h2>
+    <div class="lado"><p>Um toque no botão e a conversa já começa, com a mensagem escrita.</p></div>
+  </section>
+  <section class="parada" data-parada>
+    <h2>Mapa até o seu negócio</h2>
+    <div class="lado"><p>O mapa mostra o caminho para quem mora perto e para quem está só de passagem pela cidade.</p></div>
+  </section>
+  <!-- Espaço vazio: é o tempo de a câmera entrar pela porta -->
+  <div class="entrada" aria-hidden="true"></div>
+
+  <section class="sobre" id="sobre" data-parada>
+    <h2>Quem faz o seu site?</h2>
+    <!-- Cards pendurados em alfinetes. Cada linha enche a largura do card: --em é a largura
+         da linha na letra Tanker; mudou o texto, muda o número. --giro é a inclinação do card -->
+    <div class="fala">
+      <div class="alfinete" data-cor="geranio" style="--giro:-3deg">
+        <p class="cartaz">
+          <span style="--em:4.93">Sou o Rafael,</span>
+          <span style="--em:7.45">desenvolvedor web</span>
+          <span style="--em:4.08">em Passos.</span>
+        </p>
+      </div>
+      <div class="alfinete" data-cor="azul" style="--giro:2.5deg">
+        <p class="cartaz">
+          <span style="--em:6.36">Quem atende, faz</span>
+          <span style="--em:7.52">e dá suporte sou eu.</span>
+        </p>
+      </div>
+      <div class="alfinete" data-cor="claro" style="--giro:-2deg">
+        <p class="convite">Se preferir, a gente conversa pessoalmente, no seu balcão.</p>
+      </div>
+    </div>
+    <!-- Aparece só quando o aparelho não abre 3D -->
+    <img class="foto-reserva" src="img/rafael.jpg" width="1000" height="1000" loading="lazy" alt="Rafael, de óculos e blazer preto, sentado em frente ao computador">
+    <div class="ferramentas">
+      <div class="alfinete" style="--giro:1.5deg">
+      <h3>Front-end</h3>
+      <!-- alt vazio de propósito: o nome já está escrito embaixo de cada logo -->
+      <ul class="logos">
+        <li><img src="img/ferramentas/html.webp" width="148" height="168" alt="">HTML</li>
+        <li><img src="img/ferramentas/css.webp" width="148" height="168" alt="">CSS</li>
+        <li><img src="img/ferramentas/javascript.webp" width="168" height="168" alt="">JavaScript</li>
+        <li><img src="img/ferramentas/typescript.webp" width="168" height="168" alt="">TypeScript</li>
+        <li><img src="img/ferramentas/react.webp" width="189" height="168" alt="">React</li>
+        <li><img src="img/ferramentas/next.webp" width="200" height="121" alt="">Next.js</li>
+        <li><img src="img/ferramentas/three.webp" width="166" height="168" alt="">Three.js</li>
+      </ul>
+      </div>
+      <div class="alfinete" style="--giro:-2deg">
+      <h3>Criação com IA, sempre revisada por mim</h3>
+      <ul class="logos">
+        <li><img src="img/ferramentas/claude.svg" width="168" height="168" alt="">Claude</li>
+        <li><img src="img/ferramentas/codex.svg" width="168" height="168" alt="">Codex</li>
+      </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== INFORMAÇÕES: visual simples de propósito, a estética vem depois =====
+       Tudo que está em <mark class="falta"> ainda precisa da confirmação do Rafael -->
+  <section class="bloco carrossel" id="identidade">
+    <div class="janela">
+      <div class="abertura">
+        <h2>Um site com a cara do seu negócio</h2>
+        <p>Dois restaurantes podem servir o mesmo prato e não ter nada em comum. Antes de desenhar, eu procuro o que só o seu tem.</p>
+      </div>
+      <!-- Quatro passos e três exemplos inventados. js/carrossel.js faz os cards rolarem da esquerda para a direita -->
+      <ol class="trilho">
+        <li class="placa" data-cor="geranio"><b aria-hidden="true">1</b><h3>Eu pesquiso</h3><p>Olho o seu negócio, os concorrentes e o que o mercado está fazendo hoje.</p></li>
+        <li class="placa" data-cor="azul"><b aria-hidden="true">2</b><h3>A gente conversa</h3><p>Você me conta a história da casa, quem são seus clientes e do que você gosta.</p></li>
+        <li class="placa" data-cor="claro"><b aria-hidden="true">3</b><h3>Trocamos referências</h3><p>Eu mando sites, cores e letras. Você diz o que combina com você e o que não combina.</p></li>
+        <li class="placa" data-cor="tinta"><b aria-hidden="true">4</b><h3>O site nasce seu</h3><p>Você se reconhece nele, e o cliente percebe o que diferencia você dos outros.</p></li>
+        <li class="placa pesqueiro"><small>Modelo de demonstração</small><h3>Pesqueiro da Curva</h3><p>Peixe frito na hora, com vista para a água.</p><p>Aberto hoje até 22h</p></li>
+        <li class="placa cantina"><small>Modelo de demonstração</small><h3>Cantina Nona Lia</h3><p>Massa aberta à mão, todo dia de manhã.</p><p>Aberto hoje até 22h</p></li>
+        <li class="placa lanchonete"><small>Modelo de demonstração</small><h3>Chapa Quente</h3><p>Lanche grande, do jeito que você pedir.</p><p>Aberto hoje até 22h</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="bloco escuro" id="modelos-3d">
+    <div class="vitrine">
+      <div>
+        <h2>Modelos 3D que reagem a quem visita</h2>
+        <p>Trabalhar com modelos 3D é a minha especialidade. Eles rodam direto na página, sem instalar nada, e fazem a pessoa parar para mexer.</p>
+        <p>Pode ser a sua logo, um prato ou a fachada da sua casa.</p>
+      </div>
+      <div>
+      <div class="palco">
+        <canvas tabindex="0" role="img" aria-label="Modelo 3D. Mexa o cursor, arraste com o dedo ou use as setas para girar."></canvas>
+        <p class="aviso" role="status"></p>
+        <div class="pe"><span class="dica-mouse">Mexa o cursor para girar</span><span class="dica-dedo">Arraste para girar</span><button type="button" class="malha" aria-pressed="false">Ver a malha</button></div>
+      </div>
+        <div class="legendas">
+          <p>Logo da OulDesign, que gira na abertura do site do estúdio.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloco escuro" id="projetos">
+    <div class="baralho">
+      <div class="mesa">
+      <h2>Projetos que já fiz</h2>
+      <div class="pilha">
+        <article class="card" data-cor="geranio">
+          <div class="midia"><video src="videos/roda-branca.mp4" poster="img/roda-branca.jpg" muted loop playsinline preload="none" aria-label="Vídeo do site da Churrascaria Roda Branca em uso"></video></div>
+          <div class="ficha">
+            <h3>Churrascaria Roda Branca</h3>
+            <p class="sub-card">188 itens fáceis de achar no celular</p>
+            <p>Cardápio completo de uma casa de Passos aberta desde 1967. Site em andamento.</p>
+            <a href="https://faelmorningstar.github.io/churrascaria-site/">Ver a prévia do site</a>
+            <ul class="etiquetas"><li>Cardápio digital</li><li>Celular primeiro</li><li>Abertura em vídeo</li></ul>
+          </div>
+        </article>
+        <article class="card" data-cor="claro">
+          <div class="midia"><video src="videos/ouldesign.mp4" poster="img/ouldesign.jpg" muted loop playsinline preload="none" aria-label="Vídeo do site da OulDesign em uso"></video></div>
+          <div class="ficha">
+            <h3>OulDesign</h3>
+            <p class="sub-card">Um site tão autoral quanto o estúdio</p>
+            <p>Página de um estúdio de design, com a logo em 3D reagindo ao cursor.</p>
+            <a href="https://faelmorningstar.github.io/ouldesigne-site/">Visitar o site</a>
+            <ul class="etiquetas"><li>Modelo 3D</li><li>Identidade</li><li>Projetos em vídeo</li></ul>
+          </div>
+        </article>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloco" id="precos">
+    <h2>Quanto custa</h2>
+    <p class="intro">Como num cardápio, o preço vem antes do pedido. Escolha o mais parecido com o que você precisa e a gente acerta o resto na conversa.</p>
+    <div class="grade tres">
+      <article>
+        <h3>Vitrine</h3>
+        <p>Para quem quer sair do zero.</p>
+        <p class="preco">a partir de <strong><mark class="falta">R$ 690</mark></strong> e <mark class="falta">R$ 80</mark> por mês</p>
+        <ul><li>Uma página, feita para o celular</li><li>Cardápio, horário e mapa</li><li>Botão de WhatsApp</li></ul>
+        <a class="botao" href="https://wa.me/5535998786254?text=Oi%2C%20Rafael%21%20Vi%20seu%20site%20e%20quero%20saber%20mais%20sobre%20o%20pacote%20Vitrine.%20O%20nome%20do%20meu%20neg%C3%B3cio%20%C3%A9%3A">Quero o Vitrine</a>
+      </article>
+      <article class="destaque">
+        <h3>Vitrine + Google</h3>
+        <p>Para quem também quer ser achado no mapa.</p>
+        <p class="preco">a partir de <strong><mark class="falta">R$ 990</mark></strong> e <mark class="falta">R$ 100</mark> por mês</p>
+        <ul><li>Tudo do Vitrine</li><li>Ficha do Google completa e conferida</li><li>Fotos, horário e feriados na ficha</li></ul>
+        <a class="botao" href="https://wa.me/5535998786254?text=Oi%2C%20Rafael%21%20Vi%20seu%20site%20e%20quero%20saber%20mais%20sobre%20o%20pacote%20Vitrine%20%2B%20Google.%20O%20nome%20do%20meu%20neg%C3%B3cio%20%C3%A9%3A">Quero o Vitrine + Google</a>
+      </article>
+      <article>
+        <h3>Casa completa</h3>
+        <p>Para quem tem mais a mostrar.</p>
+        <p class="preco">a partir de <strong><mark class="falta">R$ 1.490</mark></strong> e <mark class="falta">R$ 150</mark> por mês</p>
+        <ul><li>Tudo do Vitrine + Google</li><li>Até 5 páginas, com textos escritos por mim</li><li>Cardápio atualizado todo mês</li></ul>
+        <a class="botao" href="https://wa.me/5535998786254?text=Oi%2C%20Rafael%21%20Vi%20seu%20site%20e%20quero%20saber%20mais%20sobre%20o%20pacote%20Casa%20completa.%20O%20nome%20do%20meu%20neg%C3%B3cio%20%C3%A9%3A">Quero o Casa completa</a>
+      </article>
+    </div>
+    <p class="nota">A mensalidade cobre hospedagem, domínio, suporte e <mark class="falta">? alterações por mês</mark>. A ficha do Google é gratuita: o que eu cobro é o trabalho de arrumar e cuidar dela.</p>
+
+    <h3 class="sub">A conta do primeiro ano inteiro</h3>
+    <div class="rola"><table>
+      <thead><tr><th>Pacote</th><th>Criação</th><th>Mensalidades</th><th>Total em 12 meses</th></tr></thead>
+      <tbody><tr><th scope="row">Vitrine</th><td><mark class="falta">R$ 690</mark></td><td>12 × <mark class="falta">R$ 80</mark></td><td><strong><mark class="falta">R$ 1.650</mark></strong></td></tr><tr><th scope="row">Vitrine + Google</th><td><mark class="falta">R$ 990</mark></td><td>12 × <mark class="falta">R$ 100</mark></td><td><strong><mark class="falta">R$ 2.190</mark></strong></td></tr><tr><th scope="row">Casa completa</th><td><mark class="falta">R$ 1.490</mark></td><td>12 × <mark class="falta">R$ 150</mark></td><td><strong><mark class="falta">R$ 3.290</mark></strong></td></tr></tbody>
+    </table></div>
+
+    <div class="grade duas soltas">
+      <div>
+        <h3>O que faz o preço mudar</h3>
+        <ul>
+          <li><strong>Tamanho do cardápio:</strong> 20 pratos e 188 pratos dão trabalhos bem diferentes.</li>
+          <li><strong>Número de páginas:</strong> acima de 5, eu passo um orçamento.</li>
+          <li><strong>Fotos:</strong> se já estão prontas, o site anda mais rápido.</li>
+          <li><strong>Site antigo:</strong> às vezes dá para aproveitar, às vezes não.</li>
+          <li><strong>Modelos 3D:</strong> <mark class="falta">definir: entram em algum pacote ou têm orçamento à parte</mark></li>
+        </ul>
+      </div>
+      <div>
+        <h3>O que não está incluído</h3>
+        <ul>
+          <li>Carrinho de compras e pagamento online</li>
+          <li>Área com login e senha</li>
+          <li>Anúncios pagos no Google ou no Instagram</li>
+          <li>Garantia de primeiro lugar no Google, porque ninguém pode dar</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloco escuro" id="como-funciona">
+    <h2>Como funciona</h2>
+    <ol class="passos"><li><h3>Conversa</h3><p>Você me chama no WhatsApp ou eu passo no seu negócio.</p></li><li><h3>Material</h3><p>Você me manda cardápio, fotos, horário e endereço.</p></li><li><h3>Primeira versão</h3><p>Eu mostro o site no seu celular em <mark class="falta">? dias</mark>.</p></li><li><h3>Ajustes</h3><p>Você pede as mudanças. Estão incluídas <mark class="falta">? rodadas</mark>.</p></li><li><h3>No ar</h3><p>O site é publicado com o endereço registrado no seu nome.</p></li></ol>
+
+    <h3 class="sub">Fazer sozinho ou me chamar?</h3>
+    <div class="rola"><table>
+      <thead><tr><th></th><th>Fazer sozinho</th><th>Fazer comigo</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Quem monta</th><td>Você, num modelo pronto</td><td>Eu, a partir do seu material</td></tr>
+        <tr><th scope="row">Seu tempo</th><td>Noites e folgas até ficar pronto</td><td>Uma conversa, o envio do material e a aprovação</td></tr>
+        <tr><th scope="row">Quando algo quebra</th><td>Você procura a solução</td><td>Você me chama</td></tr>
+        <tr><th scope="row">Vale a pena quando</th><td>Sobra tempo e o orçamento é curto</td><td>Seu tempo rende mais na cozinha e no salão</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="bloco" id="por-que">
+    <h2>Instagram conversa. Site informa.</h2>
+    <div class="grade duas soltas">
+      <!-- Cada ponto é uma pessoa em 100. O js/transicoes.js desenha e enche os pontos -->
+      <div class="grafico" data-valor="57">
+        <div class="pontos" aria-hidden="true"></div>
+        <div>
+          <p class="numero"><span class="so-leitor">57%</span><span aria-hidden="true"><span class="conta">57</span>%</span></p>
+          <p>dos usuários de internet no Brasil buscaram informações sobre produtos e serviços na rede em 2025.</p>
+          <p class="fonte"><a href="https://cetic.br/en/tics/domicilios/2025/individuos/C6/">Fonte: TIC Domicílios 2025, Cetic.br</a></p>
+        </div>
+      </div>
+      <div class="grafico" data-valor="40" data-quase>
+        <div class="pontos" aria-hidden="true"></div>
+        <div>
+          <p class="numero"><span class="so-leitor">Quase 40%</span><span aria-hidden="true"><small>Quase</small> <span class="conta">40</span>%</span></p>
+          <p>dos brasileiros com smartphone pesquisavam só em buscadores, como o Google, em março de 2026.</p>
+          <p class="fonte"><a href="https://canaltech.com.br/apps/busca-por-ia-ja-disputa-espaco-com-o-google-no-brasil-mostra-pesquisa/">Fonte: Mobile Time/Opinion Box, via Canaltech</a></p>
+        </div>
+      </div>
+    </div>
+    <p class="nota">Cada ponto representa 1 em cada 100 pessoas. Os dois números são do Brasil todo, não só de Passos nem de restaurantes.</p>
+  </section>
+
+  <section class="bloco escuro" id="duvidas">
+    <!-- Mesmo baralho dos projetos: o js/cards.js empilha e faz subir com a rolagem -->
+    <div class="baralho" data-passo=".6">
+      <div class="mesa">
+        <h2>Dúvidas comuns</h2>
+        <div class="pilha">
+          <article class="card" data-cor="azul">
+            <!-- imagem pronta? troque por: <img src="img/duvidas/1.jpg" alt="..." loading="lazy"> -->
+            <div class="midia"><img src="img/duvidas/1.svg" width="800" height="700" loading="lazy" alt="Perfil de rede social de um restaurante inventado, com fotos de pratos"></div>
+            <div class="ficha"><h3>Já tenho Instagram. Preciso de site?</h3><p>O Instagram é ótimo para mostrar novidade e conversar. O site é onde ficam cardápio, horário e endereço, sem precisar procurar entre as postagens. Um ajuda o outro.</p></div>
+          </article>
+          <article class="card" data-cor="geranio">
+            <div class="midia"><img src="img/duvidas/2.jpg" width="860" height="730" loading="lazy" alt="Chave antiga de latão presa a um chaveiro em branco"></div>
+            <div class="ficha"><h3>O endereço do site fica no nome de quem?</h3><p>No seu. É como a escritura da casa: se um dia você quiser trocar de profissional, o endereço continua com você. Um domínio .com.br custa R$ 40 por ano no Registro.br.</p></div>
+          </article>
+          <article class="card" data-cor="claro">
+            <div class="midia"><img src="img/duvidas/3.jpg" width="900" height="730" loading="lazy" alt="Caderno pautado aberto, com uma caneta branca sobre a página"></div>
+            <div class="ficha"><h3>Quem escreve os textos?</h3><p>No Casa completa, eu escrevo. Nos outros pacotes, <mark class="falta">definir: você manda ou eu escrevo</mark>.</p></div>
+          </article>
+          <article class="card" data-cor="azul">
+            <div class="midia"><img src="img/duvidas/4.jpg" width="900" height="800" loading="lazy" alt="Sacola de papel azul com alças, sem marca"></div>
+            <div class="ficha"><h3>Dá para vender e receber pagamento pelo site?</h3><p>Os pacotes não incluem carrinho nem pagamento online. Se a sua casa já usa um delivery, o site leva o cliente direto para lá.</p></div>
+          </article>
+          <article class="card" data-cor="geranio">
+            <div class="midia"><img src="img/duvidas/5.jpg" width="850" height="720" loading="lazy" alt="Tábua antiga de madeira com metade já pintada de vermelho"></div>
+            <div class="ficha"><h3>Já tenho um site. Você arruma?</h3><p>Olho o que existe e digo se vale arrumar ou fazer de novo. O valor depende do que eu encontrar, então passo o orçamento antes de começar.</p></div>
+          </article>
+          <article class="card" data-cor="claro">
+            <div class="midia"><img src="img/duvidas/6.jpg" width="850" height="740" loading="lazy" alt="Mapa de papel com um único alfinete branco"></div>
+            <div class="ficha"><h3>Vou aparecer em primeiro no Google?</h3><p>Ninguém pode garantir isso, nem eu. O que eu faço é deixar suas informações completas e corretas.</p></div>
+          </article>
+          <article class="card" data-cor="azul">
+            <!-- imagem pronta? troque por: <img src="img/duvidas/7.jpg" alt="..." loading="lazy"> -->
+            <div class="midia"><div class="sem-imagem"><mark class="falta">Imagem 7: Tomada fora da parede</mark></div></div>
+            <div class="ficha"><h3>O que acontece se eu parar de pagar a mensalidade?</h3><p>O site sai do ar, porque é a mensalidade que paga a hospedagem, o serviço que mantém o site na internet. O endereço continua no seu nome.</p></div>
+          </article>
+          <article class="card" data-cor="geranio">
+            <div class="midia"><img src="img/duvidas/8.jpg" width="690" height="610" loading="lazy" alt="Folha dobrada em branco, caneta dourada e uma xícara de café"></div>
+            <div class="ficha"><h3>Como eu pago? Tem contrato e nota fiscal?</h3><p><mark class="falta">definir formas de pagamento, contrato e nota</mark></p></div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloco geranio" id="contato">
+    <h2>Vamos conversar?</h2>
+    <p class="intro">Me conte o nome do seu negócio e o que você precisa. Respondo <mark class="falta">dias e horários</mark>.</p>
+    <a class="botao" href="https://wa.me/5535998786254?text=Oi%2C%20Rafael%21%20Vi%20seu%20site%20e%20quero%20saber%20mais%20sobre%20um%20site%20para%20o%20meu%20neg%C3%B3cio.%20O%20nome%20%C3%A9%3A">Conversar no WhatsApp</a>
+    <p class="rodape">Rafael, desenvolvedor web em Passos, MG. WhatsApp (35) 99878-6254. Atendo restaurantes e também clínicas, lojas e prestadores de serviço.</p>
+    <p class="fonte">Letra dos títulos: <a href="https://www.fontshare.com/fonts/tanker">Tanker</a>, da Indian Type Foundry.</p>
+  </section>
+</main>
+<!-- Se o arquivo do 3D não carregar, entra a imagem pronta da igreja -->
+<script type="module" src="js/topo.js" onerror="document.documentElement.classList.add('sem3d')"></script>
+<!-- Transição das palavras e gráficos: separado do 3D, funciona mesmo sem ele -->
+<script type="module" src="js/transicoes.js"></script>
+<script type="module" src="js/cards.js"></script>
+<script type="module" src="js/carrossel.js"></script>
+<script type="module" src="js/vitrine3d.js"></script>
+</body>
+</html>
