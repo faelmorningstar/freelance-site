@@ -67,7 +67,7 @@ function animarTextos(itens) {
       } else { // informações: cada texto conta a própria altura na tela
         const r = el.getBoundingClientRect();
         entra = Math.max(entre((A - r.top) / A, .02, celular ? .16 : .24), 1 - resta / (A * .2)); // no fim da página, tudo aparece
-        sai = 1 - entre(r.bottom / A, .01, celular ? .1 : .16);
+        sai = Math.min(1 - entre(r.bottom / A, .01, celular ? .1 : .16), resta / (A * .2)); // e nada fica apagado na última tela
       }
       return `${entra.toFixed(3)} ${sai.toFixed(3)}`;
     });

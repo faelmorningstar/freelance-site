@@ -15,6 +15,6 @@ formulario.addEventListener('submit', (e) => {
   link.click();
 });
 
-// No celular, o ícone 3D do canto cobriria os campos: ele some enquanto o formulário passa pelo alto da tela
+// O ícone 3D do canto cobriria os campos: ele sai quando esta tela chega ao alto e volta se a pessoa subir
 const icone = document.querySelector('.zap');
-new IntersectionObserver(([e]) => icone.classList.toggle('some-no-celular', e.isIntersecting), { rootMargin: '0px 0px -82% 0px' }).observe(formulario);
+new IntersectionObserver(([e]) => icone.classList.toggle('guardado', e.isIntersecting), { rootMargin: '0px 0px -82% 0px' }).observe(document.querySelector('#contato'));

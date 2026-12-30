@@ -335,10 +335,12 @@
       <!-- O js/contato.js junta os três campos em uma mensagem de WhatsApp. Sem ele, o próprio
            navegador abre o WhatsApp só com o texto da mensagem: por isso só esse campo tem "name" -->
       <form class="recado" action="https://wa.me/5535998786254" method="get" target="_blank">
-        <label for="nome">Seu nome</label>
-        <input id="nome" type="text" autocomplete="name" maxlength="80" required>
-        <label for="email">Seu email <span>(opcional)</span></label>
-        <input id="email" type="email" autocomplete="email" maxlength="120">
+        <div class="dupla">
+          <div><label for="nome">Seu nome</label>
+          <input id="nome" type="text" autocomplete="name" maxlength="80" required></div>
+          <div><label for="email">Seu email <span>(opcional)</span></label>
+          <input id="email" type="email" autocomplete="email" maxlength="120"></div>
+        </div>
         <label for="mensagem">Sua mensagem</label>
         <textarea id="mensagem" name="text" rows="4" maxlength="1200" required></textarea>
         <button class="botao" type="submit">Enviar mensagem</button>
