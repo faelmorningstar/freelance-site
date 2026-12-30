@@ -50,3 +50,7 @@ O histórico de commits começa em 30/12/2026. As versões anteriores não foram
 - Frase do topo em um post-it.
 - Formas de pagamento e contrato definidos nas dúvidas.
 - Fechamento em creme, com formulário que abre o WhatsApp já com a mensagem escrita.
+- Fechamento ajustado para caber inteiro em uma tela no computador.
+- Convite do contato em um bilhete de papel preso por dois pins.
+- "Como funciona" com a tela presa: a rolagem troca a etapa, como na vitrine do portfólio.
+- Nuvens nos cantos livres das telas azuis.

@@ -241,8 +241,49 @@
   </section>
 
   <section class="bloco escuro" id="como-funciona">
-    <h2>Como funciona</h2>
-    <ol class="passos"><li><h3>Conversa</h3><p>Você me chama no WhatsApp ou eu passo no seu negócio.</p></li><li><h3>Material</h3><p>Você me manda cardápio, fotos, horário e endereço.</p></li><li><h3>Primeira versão</h3><p>Eu mostro o site no seu celular em <mark class="falta">? dias</mark>.</p></li><li><h3>Ajustes</h3><p>Você pede as mudanças. Estão incluídas <mark class="falta">? rodadas</mark>.</p></li><li><h3>No ar</h3><p>O site é publicado com o endereço registrado no seu nome.</p></li></ol>
+    <!-- A tela fica presa enquanto a página rola, e só a etapa muda (js/etapas.js).
+         No celular, ou sem JavaScript, as cinco caixas aparecem uma embaixo da outra -->
+    <div class="etapas">
+      <div class="tela">
+        <div class="lado">
+          <h2>Como funciona</h2>
+          <ol class="menu">
+            <li><button type="button">Conversa</button></li>
+            <li><button type="button">Material</button></li>
+            <li><button type="button">Primeira versão</button></li>
+            <li><button type="button">Ajustes</button></li>
+            <li><button type="button">No ar</button></li>
+          </ol>
+        </div>
+        <div class="caixas">
+          <article class="etapa" data-cor="claro">
+            <h3>Conversa</h3>
+            <div class="cena conversa-zap" aria-hidden="true"><span class="balao">Oi, Rafael! Preciso de um site para o meu restaurante.</span><span class="balao meu">Oi! Me conta: o que o cliente mais pergunta aí?</span><span class="balao">O cardápio e o horário.</span></div>
+            <p>Você me chama no WhatsApp ou eu passo no seu negócio.</p>
+          </article>
+          <article class="etapa" data-cor="creme">
+            <h3>Material</h3>
+            <div class="cena materiais" aria-hidden="true"><span class="ficha-m">Cardápio</span><span class="ficha-m">Fotos</span><span class="ficha-m">Horário</span><span class="ficha-m">Endereço</span></div>
+            <p>Você me manda cardápio, fotos, horário e endereço.</p>
+          </article>
+          <article class="etapa" data-cor="geranio">
+            <h3>Primeira versão</h3>
+            <div class="cena no-celular" aria-hidden="true"><span class="fone"><b>Seu restaurante</b><i class="foto"></i><i class="linha"></i><i class="linha curta"></i><em>Ver cardápio</em><em>Como chegar</em></span></div>
+            <p>Eu mostro o site no seu celular em <mark class="falta">? dias</mark>.</p>
+          </article>
+          <article class="etapa" data-cor="creme">
+            <h3>Ajustes</h3>
+            <div class="cena trocas" aria-hidden="true"><span class="troca"><s>Abre às 18h</s><b>Abre às 17h</b></span><span class="troca"><s>Foto da fachada</s><b>Foto do salão</b></span><span class="troca"><s>Letra pequena</s><b>Letra maior</b></span></div>
+            <p>Você pede as mudanças. Estão incluídas <mark class="falta">? rodadas</mark>.</p>
+          </article>
+          <article class="etapa" data-cor="claro">
+            <h3>No ar</h3>
+            <div class="cena publicado" aria-hidden="true"><span class="navegador"><b>seunegocio.com.br</b><i class="foto"></i><i class="linha"></i><i class="linha curta"></i></span><span class="selo">No ar</span></div>
+            <p>O site é publicado com o endereço registrado no seu nome.</p>
+          </article>
+        </div>
+      </div>
+    </div>
 
     <h3 class="sub">Fazer sozinho ou me chamar?</h3>
     <div class="rola"><table>
@@ -329,16 +370,18 @@
     <div class="conversa">
       <div>
         <h2>Vamos conversar?</h2>
-        <p>Me conte o nome do seu negócio e o que você precisa. Respondo <mark class="falta">dias e horários</mark>.</p>
+        <p class="bilhete">Me conte o nome do seu negócio e o que você precisa. Respondo <mark class="falta">dias e horários</mark>.</p>
         <a class="botao" href="https://wa.me/5535998786254?text=Oi%2C%20Rafael%21%20Vi%20seu%20site%20e%20quero%20saber%20mais%20sobre%20um%20site%20para%20o%20meu%20neg%C3%B3cio.%20O%20nome%20%C3%A9%3A">Conversar no WhatsApp</a>
       </div>
       <!-- O js/contato.js junta os três campos em uma mensagem de WhatsApp. Sem ele, o próprio
            navegador abre o WhatsApp só com o texto da mensagem: por isso só esse campo tem "name" -->
       <form class="recado" action="https://wa.me/5535998786254" method="get" target="_blank">
-        <label for="nome">Seu nome</label>
-        <input id="nome" type="text" autocomplete="name" maxlength="80" required>
-        <label for="email">Seu email <span>(opcional)</span></label>
-        <input id="email" type="email" autocomplete="email" maxlength="120">
+        <div class="dupla">
+          <div><label for="nome">Seu nome</label>
+          <input id="nome" type="text" autocomplete="name" maxlength="80" required></div>
+          <div><label for="email">Seu email <span>(opcional)</span></label>
+          <input id="email" type="email" autocomplete="email" maxlength="120"></div>
+        </div>
         <label for="mensagem">Sua mensagem</label>
         <textarea id="mensagem" name="text" rows="4" maxlength="1200" required></textarea>
         <button class="botao" type="submit">Enviar mensagem</button>
@@ -356,6 +399,7 @@
 <!-- Transição das palavras e gráficos: separado do 3D, funciona mesmo sem ele -->
 <script type="module" src="js/transicoes.js"></script>
 <script type="module" src="js/cards.js"></script>
+<script type="module" src="js/etapas.js"></script>
 <script type="module" src="js/contato.js"></script>
 <script type="module" src="js/carrossel.js"></script>
 <script type="module" src="js/vitrine3d.js"></script>

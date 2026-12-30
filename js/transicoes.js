@@ -35,14 +35,15 @@ function prepararTextos() {
     for (const el of secao.querySelectorAll(`${TEXTO},${INTEIRO}`)) {
       // respostas das dúvidas ficam de fora: quem clicou quer ler na hora
       if (el.closest('details') && !el.matches('summary')) continue;
-      if (el.closest('.legendas, .palco, .pilha, .trilho')) continue; // trocam por clique: aparecem na hora
+      if (el.closest('.legendas, .palco, .pilha, .trilho, .menu, .caixas')) continue; // trocam por clique: aparecem na hora
       const inteiro = el.matches(INTEIRO);
       if (!inteiro && el.querySelector(TEXTO)) continue; // só o texto da ponta, não a caixa que o contém
       const palavras = [];
       if (inteiro) { el.classList.add('palavra', 'parada-no-lugar'); palavras.push(el); } else separar(el, palavras);
       palavras.forEach((p, i) => p.style.setProperty('--i', i));
       el.style.setProperty('--n', palavras.length);
-      itens.push({ el, secao, cheia: !secao.matches('.bloco') || secao.querySelector('.baralho, .janela') !== null, ultimo: '' });
+      const presa = el.closest('.etapas'); // título preso na tela: conta pelo bloco inteiro, não pela própria altura
+      itens.push({ el, secao: presa ?? secao, cheia: presa !== null || !secao.matches('.bloco') || secao.querySelector('.baralho, .janela') !== null, ultimo: '' });
     }
   }
   // os cards pendurados usam a mesma conta: chegam tortos e balançam até o lugar com a rolagem
@@ -67,7 +68,7 @@ function animarTextos(itens) {
       } else { // informações: cada texto conta a própria altura na tela
         const r = el.getBoundingClientRect();
         entra = Math.max(entre((A - r.top) / A, .02, celular ? .16 : .24), 1 - resta / (A * .2)); // no fim da página, tudo aparece
-        sai = 1 - entre(r.bottom / A, .01, celular ? .1 : .16);
+        sai = Math.min(1 - entre(r.bottom / A, .01, celular ? .1 : .16), resta / (A * .2)); // e nada fica apagado na última tela
       }
       return `${entra.toFixed(3)} ${sai.toFixed(3)}`;
     });
