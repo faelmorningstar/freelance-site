@@ -1,6 +1,8 @@
 // Cards empilhados como um baralho: rolar a página sobe a carta da frente e mostra a de trás.
 // Serve para os projetos e para as dúvidas.
 // Sem este arquivo, ou com menos animação ligada no aparelho, os cards aparecem um embaixo do outro.
+import { alturaDaTela } from './altura.js';
+
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
   for (const baralho of document.querySelectorAll('.baralho')) montar(baralho);
 
@@ -12,7 +14,7 @@ function montar(baralho) {
 
   function atualizar() {
     pedido = 0;
-    const A = innerHeight;
+    const A = alturaDaTela(); // não muda quando a barra do navegador some: senão a pilha vira lista no meio da rolagem
     // só empilha se a carta mais alta couber inteira na tela; em celular pequeno ou deitado, fica em lista
     empilhado = A >= Math.max(...cards.map((c) => c.offsetHeight)) + titulo.offsetHeight + 90;
     baralho.classList.toggle('empilhado', empilhado);
@@ -20,7 +22,7 @@ function montar(baralho) {
       cards.forEach((c) => { c.style.transform = c.style.zIndex = c.style.visibility = ''; c.querySelector('video')?.pause(); });
       ativo = -1; return;
     }
-    baralho.style.setProperty('--extra', `${(cards.length - 1) * PASSO * 100}vh`);
+    baralho.style.setProperty('--extra', `${(cards.length - 1) * PASSO * A}px`);
     const r = baralho.getBoundingClientRect();
     const andou = Math.min(cards.length - 1, Math.max(0, -r.top / (A * PASSO)));
     cards.forEach((card, i) => {
@@ -40,7 +42,7 @@ function montar(baralho) {
       if (i === ativo) v.play().catch(() => {}); else v.pause();
     });
   }
-  const irPara = (i) => scrollTo({ top: baralho.getBoundingClientRect().top + scrollY + i * PASSO * innerHeight });
+  const irPara = (i) => scrollTo({ top: baralho.getBoundingClientRect().top + scrollY + i * PASSO * alturaDaTela() });
   const pedir = () => { pedido ||= requestAnimationFrame(atualizar); };
   addEventListener('scroll', pedir, { passive: true });
   addEventListener('resize', pedir);

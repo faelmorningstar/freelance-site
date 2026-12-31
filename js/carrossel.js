@@ -1,6 +1,7 @@
 // Carrossel da identidade: a página rola para baixo e as placas passam de lado,
 // como quadros pendurados em um varal que alguém puxa.
 // Com menos animação ligada no aparelho, a fila fica parada e se arrasta com o dedo.
+import { alturaDaTela } from './altura.js';
 const secao = document.querySelector('.carrossel');
 const trilho = secao.querySelector('.trilho'), placas = [...trilho.children];
 const abertura = secao.querySelector('.abertura');
@@ -10,12 +11,12 @@ let pedido = 0, rolando = false;
 
 function atualizar() {
   pedido = 0;
-  const A = innerHeight, L = secao.clientWidth, lado = placas[0].offsetWidth;
+  const A = alturaDaTela(), L = secao.clientWidth, lado = placas[0].offsetWidth;
   // só prende a seção se o título e uma placa couberem juntos na tela
   rolando = A >= abertura.offsetHeight + lado * 1.06;
   secao.classList.toggle('rolando', rolando);
   if (!rolando) { placas.forEach((p) => { p.style.transform = p.style.visibility = p.style.zIndex = ''; }); return; }
-  secao.style.setProperty('--extra', `${(placas.length - 1) * PASSO * 100}vh`);
+  secao.style.setProperty('--extra', `${(placas.length - 1) * PASSO * A}px`);
   const andou = Math.min(placas.length - 1, Math.max(0, -secao.getBoundingClientRect().top / (A * PASSO)));
   placas.forEach((placa, i) => {
     const d = (andou - i) * SENTIDO; // 0 = no centro; negativo = à esquerda; positivo = à direita

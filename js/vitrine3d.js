@@ -24,7 +24,7 @@ async function iniciar() {
   const { GLTFLoader } = await import('../vendor/GLTFLoader.js');
   const { criarEstudio, virarVidro } = await import('./vidro-ouldesign.js');
   const pintor = new THREE.WebGLRenderer({ canvas: tela, antialias: true, alpha: true });
-  pintor.setPixelRatio(Math.min(devicePixelRatio, 2));
+  pintor.setPixelRatio(Math.min(devicePixelRatio, matchMedia('(pointer: coarse)').matches ? 1.5 : 2));
   pintor.toneMapping = THREE.ACESFilmicToneMapping;
 
   const cena = new THREE.Scene(), pedestal = new THREE.Group(), camera = new THREE.PerspectiveCamera(30, 1, .01, 200);
@@ -69,6 +69,8 @@ async function iniciar() {
       const novo = guardados[nome] ??= await carregar(nome);
       if (pedido !== nome) return; // a pessoa já escolheu outro
       iluminar(MODELOS[nome].vidro);
+      await pintor.compileAsync(novo.corpo, camera, cena); // prepara o vidro antes de mostrar, para não travar a rolagem
+      if (pedido !== nome) return;
       pedestal.clear(); pedestal.add(novo.corpo); atual = novo;
       giro = alvoGiro - 2.2; // entra girando
       if (calmo) giro = alvoGiro;
