@@ -205,7 +205,7 @@ thead th{font-weight:700}tbody th{font-weight:400}
 .navegador .foto{height:6em}
 .selo{position:absolute;right:4%;bottom:6%;padding:.25em .7em;border-radius:.2em;background:var(--botao);color:var(--tinta);font:700 2em/1.2 var(--titulo);transform:rotate(-7deg)}
 /* tela presa: a mesma técnica da vitrine do portfólio */
-.presa{height:460vh;padding-top:0}
+.presa{height:460vh;height:460svh;padding-top:0}
 .presa .tela{position:sticky;top:0;height:100vh;height:100svh;padding-block:clamp(100px,13vh,130px) clamp(26px,6vh,70px);display:grid;grid-template-rows:minmax(0,740px);align-content:center;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(32px,6vw,90px)}
 .presa .lado{display:flex;flex-direction:column;justify-content:space-between}
 .presa h2{margin:0;font-size:min(4.4vw,8vh,4.4rem);line-height:1}
@@ -306,7 +306,7 @@ details p{max-width:36em}.preco .falta,td .falta{white-space:nowrap}
 .bloco .cantina h3{font-family:"Yeseva One",Didot,serif;font-weight:400;font-size:calc(var(--lado)*.14)}
 .bloco .lanchonete h3{font-family:Bungee,Impact,sans-serif;font-weight:400;font-size:calc(var(--lado)*.14)}
 /* Com o js: a seção fica presa na tela enquanto as placas passam */
-.rolando{height:calc(100vh + var(--extra,300vh));padding-block:0}
+.rolando{height:calc(100vh + var(--extra,300vh));height:calc(100svh + var(--extra,300vh));padding-block:0}
 .rolando .janela{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column}
 .rolando .abertura{padding-top:clamp(28px,7vh,64px)}
 .rolando .trilho{position:relative;flex:1;margin:0;padding:0;overflow:visible}
@@ -344,7 +344,7 @@ details p{max-width:36em}.preco .falta,td .falta{white-space:nowrap}
 .bloco .etiquetas li{margin:0;padding:3px 12px;border:1.5px solid currentColor;border-radius:9px;font-size:.85em}
 .baralho{padding-block:clamp(56px,8vw,100px)}
 #projetos,#duvidas{padding-block:0}
-.empilhado{height:calc(100vh + var(--extra,160vh));padding:0}
+.empilhado{height:calc(100vh + var(--extra,160vh));height:calc(100svh + var(--extra,160vh));padding:0}
 .empilhado .mesa{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center}
 .empilhado .pilha{display:grid;clip-path:inset(0 -40px -90px)}
 .empilhado .pilha>*{grid-area:1/1;margin:0;transform-origin:50% 100%;will-change:transform}
@@ -412,3 +412,10 @@ details p{max-width:36em}.preco .falta,td .falta{white-space:nowrap}
   #modelos-3d{--onde:-16vw 100%,calc(100% + 14vw) 99%,-90vw 0;--quanto:46vw,36vw,1px}
   #projetos,#duvidas,#como-funciona{--onde:-18vw 101%,calc(100% + 16vw) 100%,-90vw 0;--quanto:52vw,42vw,1px}}
 @media(prefers-reduced-motion:reduce){.parada::before,.escuro::before,.etapas .tela::before{animation:none}}
+
+/* ===== Telas de toque: menos trabalho para o aparelho =====
+   O cenário tem a altura da tela com a barra do navegador recolhida, então não é refeito quando ela some ou volta.
+   As nuvens ficam paradas: cada uma em movimento é uma folha do tamanho da tela para o celular carregar */
+@media(pointer:coarse){
+  #cena,.veu{bottom:auto;height:100vh;height:100lvh}
+  .parada::before,.escuro::before,.etapas .tela::before{animation:none}}

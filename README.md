@@ -54,3 +54,6 @@ O histórico de commits começa em 30/12/2026. As versões anteriores não foram
 - Convite do contato em um bilhete de papel preso por dois pins.
 - "Como funciona" com a tela presa: a rolagem troca a etapa, como na vitrine do portfólio.
 - Nuvens nos cantos livres das telas azuis.
+
+**31/12/2026**
+- Rolagem no celular: as sessões não mudam mais de altura quando a barra do navegador some, e o 3D ficou mais leve.

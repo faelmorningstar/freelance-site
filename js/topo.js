@@ -97,12 +97,23 @@ function iniciar() {
   let L, A, emPe, tops, atual = 0;
   const cursor = { x: 0, y: 0 }, mouse = { x: 0, y: 0 }; // onde o cursor está / onde a igreja já chegou
 
+  const toque = matchMedia('(pointer: coarse)').matches;
+  let mudou = true; // só redesenha a igreja quando algo mudou
   function medir() {
-    L = innerWidth; A = tela.clientHeight; emPe = L <= 760 || L <= A;
-    const d = Math.min(devicePixelRatio, 2); // acima de 2 pesa sem ganho visível
+    tops = paradas.map((s) => s.offsetTop);
+    if (L === innerWidth && A === tela.clientHeight) return; // a tela é a mesma: refazer o quadro custa uma travada
+    L = innerWidth; A = tela.clientHeight; emPe = L <= 760 || L <= A; mudou = true;
+    const d = Math.min(devicePixelRatio, toque ? 1.5 : 2); // acima disso pesa sem ganho visível
     pintor.setPixelRatio(d); pintor.setSize(L, A, false);
     ajustes.malha.value = (emPe ? 3 : 3.6) * d;
-    tops = paradas.map((s) => s.offsetTop);
+  }
+  // Escreve no próprio elemento, e só se o valor mudou. Escrever no <html> fazia o navegador
+  // recalcular o estilo da página inteira, palavra por palavra, a cada quadro.
+  const letreiro = document.querySelector('.letreiro'), veu = document.querySelector('.veu'), escritos = new Map();
+  function escrever(el, nome, valor) {
+    const chave = el.className + nome, v = valor.toFixed(3);
+    if (escritos.get(chave) === v) return;
+    escritos.set(chave, v); el.style.setProperty(nome, v);
   }
   const suave = (t) => t * t * (3 - 2 * t);
   const entre = (v, i, f) => Math.min(1, Math.max(0, (v - i) / (f - i)));
@@ -129,20 +140,28 @@ function iniciar() {
 
   function desenhar(tempo) {
     const meta = andarAgora();
+    const antes = atual;
     atual += (meta - atual) * (calmo.matches ? 1 : .14); // chega macio, sem tranco
     if (Math.abs(meta - atual) < .0005) atual = meta;
-    for (const e of ['x', 'y']) mouse[e] += (cursor[e] - mouse[e]) * .07;
+    for (const e of ['x', 'y']) {
+      const falta = cursor[e] - mouse[e];
+      if (Math.abs(falta) > .0005) { mouse[e] += falta * .07; mudou = true; }
+    }
+    if (atual !== antes) mudou = true;
     const t = calmo.matches ? 0 : tempo / 1000;
 
     const U = tops.length - 2, TROCA = U + .62; // momento em que a porta já encheu a tela
     const dentro = atual >= TROCA;
     raiz.classList.toggle('dentro', dentro);
-    raiz.style.setProperty('--letreiro', Math.max(0, 1 - atual * 1.6)); // o nome gigante some na descida
+    for (const el of [letreiro, veu]) escrever(el, '--letreiro', Math.max(0, 1 - atual * 1.6)); // o nome gigante some na descida
     const sino = suave(Math.max(0, 1 - Math.abs(atual - SINO) * 1.6));
-    botaoZap.style.setProperty('--cresce', 1 + sino * 1.1);
-    desenharIcone(t, mouse, calmo.matches ? 0 : sino);
+    escrever(botaoZap, '--cresce', 1 + sino * 1.1);
+    if (!botaoZap.classList.contains('guardado')) desenharIcone(t, mouse, calmo.matches ? 0 : sino);
 
     if (!dentro) {
+      tela.style.visibility = '';
+      if (!mudou) return; // rolagem e cursor parados: a imagem que está na tela continua valendo
+      mudou = false;
       const lista = [...andares[emPe ? 'alto' : 'largo'], naPorta];
       const i = Math.min(U, Math.floor(atual));
       const f = i === U ? suave(entre(atual, U + .08, TROCA)) : suave(atual - i);
@@ -150,7 +169,7 @@ function iniciar() {
       camera.position.lerpVectors(a.fromArray(de.pos), b.fromArray(para.pos), f);
       alvo.lerpVectors(a.fromArray(de.alvo), b.fromArray(para.alvo), f);
       ajustes.porta.value = entre(atual, U - .6, U + .3);
-      raiz.style.setProperty('--veu', i === U ? 1 - f : 1); // o véu se abre para a luz da porta tomar a tela
+      escrever(veu, '--veu', i === U ? 1 - f : 1); // o véu se abre para a luz da porta tomar a tela
       reagirAoCursor(i === U ? 1 - f : 1);
       camera.lookAt(alvo);
       camera.aspect = L / A; camera.updateProjectionMatrix();
@@ -167,6 +186,8 @@ function iniciar() {
       placa.position.y = -(1 - f) * visivel + visivel * (emPe ? .095 : -.085) /* abre espaço para o título no alto */ + passou * visivel;
       camEstudio.updateProjectionMatrix();
       const cenaFora = passou > 1.3; // as informações já cobriram o 3D: não gasta bateria à toa
+      tela.style.visibility = cenaFora ? 'hidden' : '';
+      mudou = true;
       if (!cenaFora) pintor.render(estudio, camEstudio);
     }
   }
@@ -175,7 +196,7 @@ function iniciar() {
     addEventListener('pointermove', (e) => { cursor.x = e.clientX / L * 2 - 1; cursor.y = e.clientY / A * 2 - 1; });
   addEventListener('resize', medir);
   new ResizeObserver(medir).observe(document.querySelector('main')); // fontes carregadas mudam as alturas
-  setInterval(igreja.userData.acertarRelogio, 20000);
+  setInterval(() => { igreja.userData.acertarRelogio(); mudou = true; }, 20000);
   medir(); atual = andarAgora();
   globalThis.contagem = () => ({ triangulos: pintor.info.render.triangles, desenhos: pintor.info.render.calls }); // para medir o peso
   pintor.setAnimationLoop(desenhar); // o navegador pausa sozinho com a aba escondida

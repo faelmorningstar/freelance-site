@@ -1,13 +1,14 @@
 // "Como funciona": como um álbum preso na parede. A moldura não sai do lugar
 // e a rolagem vira as páginas: a etapa muda na lista e na caixa ao lado.
 // É a mesma técnica da vitrine de projetos do portfólio do Rafael.
+import { alturaDaTela } from './altura.js';
 const bloco = document.querySelector('.etapas');
 const botoes = [...bloco.querySelectorAll('.menu button')], caixas = [...bloco.querySelectorAll('.etapa')];
 const cabe = matchMedia('(min-width: 761px) and (min-height: 480px)'); // em tela menor, as caixas ficam empilhadas
 const N = caixas.length;
 let atual = -1;
 
-const passo = () => (bloco.offsetHeight - innerHeight) / N; // quanto rolar para trocar de etapa
+const passo = () => (bloco.offsetHeight - alturaDaTela()) / N; // quanto rolar para trocar de etapa
 
 function atualizar() {
   bloco.classList.toggle('presa', cabe.matches);
